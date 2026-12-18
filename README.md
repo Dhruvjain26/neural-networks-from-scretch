@@ -1,62 +1,121 @@
 # Neural Networks from Scratch
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scratch/blob/main/autograd-engine.ipynb)
+A collection of hands-on Jupyter notebooks documenting my journey of learning, understanding, and revising the fundamentals of neural networks, deep learning, and machine learning.
 
-
-A hands-on learning project exploring the fundamentals of automatic differentiation, backpropagation, and neural networks using Python.
+This repository contains practical implementations, experiments, and explorations of important concepts, with an emphasis on understanding how things work under the hood rather than treating machine learning models as black boxes.
 
 ## About
 
-This repository documents my journey into deep learning by implementing and experimenting with the core ideas behind a tiny neural network engine.
+This repository serves as my personal learning and revision space for AI/ML concepts.
 
-The goal is to understand what happens behind the scenes when a neural network performs a forward pass, calculates a loss, computes gradients, and updates its parameters during training.
+The notebooks cover different topics, starting from the fundamentals of neural networks and automatic differentiation to language modelling and more advanced deep learning concepts.
 
-Rather than treating neural networks as a black box, I'm exploring how their underlying mathematics and code work together.
+Most notebooks are developed using Google Colab and are inspired by learning resources, lectures, research, and hands-on experimentation.
 
-## Topics Covered
+## Notebooks
 
+### 1. Automatic Differentiation and Neural Networks
+
+**Notebook:** `autograd-engine.ipynb`
+
+Exploring the fundamentals of automatic differentiation and neural networks by building a small scalar-valued autograd engine.
+
+**Topics Covered:**
 - Scalar-valued computation and computational graphs
 - Automatic differentiation
 - Derivatives and gradients
 - Backpropagation
-- Building a simple neuron and multilayer perceptron
+- Building neurons and multilayer perceptrons
 - Loss functions and gradient descent
 - Training a neural network on a small dataset
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/autograd-engine.ipynb)
+
+**Learning Resources:**
+- [Andrej Karpathy - Micrograd](https://github.com/karpathy/micrograd)
+- [Neural Networks: Zero to Hero - Lecture 1](https://www.youtube.com/watch?v=VMj-3S1tku0)
+
+---
+
+### 2. Building a Character-Level Bigram Language Model
+
+**Notebook:** `bigram-language-model.ipynb`
+
+Exploring character-level language modelling by building a bigram model that learns to predict the next character in a sequence.
+
+The notebook explores both a count-based approach and a neural-network-based approach to modelling character transitions and generating names.
+
+**Dataset:** `names.txt`
+
+Dataset containing names used for training and evaluating the character-level language model.
+
+**Topics Covered:**
+- Dataset exploration and preprocessing
+- Character-level tokenization and encoding
+- Bigram character-level language models
+- Character transition counts and probability distributions
+- Sampling and generating names
+- Neural network-based bigram modelling
+- PyTorch tensors and one-hot encoding
+- Negative log-likelihood loss
+- Model training and gradient descent
+- Model evaluation and loss comparison
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/bigram-language-model.ipynb)
+
+**Learning Resources:**
+- [Andrej Karpathy - Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero)
+- [Makemore Part 1: Bigram Language Model - Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part1_bigrams.ipynb)
+- [Lecture 2 - Building Makemore](https://www.youtube.com/watch?v=PaCmpygFfXo)
+
+---
 
 ## Tech Stack
 
 - **Language:** Python
-- **Environment:** Google Colab
-- **Concepts:** Calculus, computational graphs, automatic differentiation, and deep learning fundamentals
+- **Environment:** Google Colab / Jupyter Notebook
+- **Libraries:** NumPy, Matplotlib, PyTorch
+- **Concepts:** Machine Learning, Deep Learning, Neural Networks, Automatic Differentiation, Language Modelling
 
-## Project Structure
+## Repository Structure
 
 ```text
-neural-networks-from-scratch/
+neural-networks-from-scretch/
+│
 ├── README.md
-└── autograd-engine.ipynb
+│
+├── autograd-engine.ipynb
+│
+└── bigram-language-model.ipynb
 ```
 
 ## Getting Started
 
-You can explore the notebook directly on GitHub or open it in Google Colab.
+You can explore the notebooks directly on GitHub or run them using Google Colab.
 
-1. Open `autograd-engine.ipynb`.
-2. Click **Open in Colab**, or download the notebook and upload it to Google Colab.
-3. Run the cells sequentially and experiment with the implementation.
+1. Browse the notebooks in this repository.
+2. Click the **Open in Colab** badge to launch a notebook.
+3. Run the cells sequentially.
+4. Experiment with the code, modify implementations, and explore the concepts further.
 
-## Learning Resources
-
-This project is inspired by [micrograd](https://github.com/karpathy/micrograd) by Andrej Karpathy and its accompanying [Neural Networks: Zero to Hero](https://www.youtube.com/watch?v=VMj-3S1tku0) video.
-
-The repository is intended to document my own learning, experiments, and understanding of these concepts.
+Most notebooks are self-contained and do not require a local development environment.
 
 ## Goals
 
-- Build a stronger understanding of neural networks from first principles.
-- Develop a practical understanding of backpropagation and gradient-based optimization.
-- Use these foundations to progress toward more advanced machine learning and deep learning projects.
+- Develop a strong understanding of machine learning and deep learning fundamentals.
+- Understand the mathematics and intuition behind neural networks.
+- Implement and experiment with important concepts through code.
+- Explore how foundational concepts evolve into modern architectures and language models.
+- Maintain a structured collection of learning experiments and revision material.
+
+## Acknowledgements
+
+This repository is inspired by various educational resources, lectures, tutorials, and open-source projects from the machine learning community.
+
+Special thanks to [Andrej Karpathy](https://github.com/karpathy) for his educational contributions through the [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero) series.
+
+The implementations and experiments here are part of my personal learning journey, with the goal of developing my own understanding of the concepts.
 
 ---
 
-*This is an educational project that I am developing as part of my machine learning learning journey.*
+**Note:** This is an evolving learning repository. New notebooks and experiments will be added as I continue exploring machine learning and deep learning.
