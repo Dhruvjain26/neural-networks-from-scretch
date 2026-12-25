@@ -45,10 +45,6 @@ Exploring character-level language modelling by building a bigram model that lea
 
 The notebook explores both a count-based approach and a neural-network-based approach to modelling character transitions and generating names.
 
-**Dataset:** `names.txt`
-
-Dataset containing names used for training and evaluating the character-level language model.
-
 **Topics Covered:**
 - Dataset exploration and preprocessing
 - Character-level tokenization and encoding
@@ -63,10 +59,50 @@ Dataset containing names used for training and evaluating the character-level la
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/bigram-language-model.ipynb)
 
+**Dataset:**
+- `names.txt` - Dataset containing names used for training and evaluating the character-level language model.
+
 **Learning Resources:**
 - [Andrej Karpathy - Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero)
 - [Makemore Part 1: Bigram Language Model - Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part1_bigrams.ipynb)
 - [Lecture 2 - Building Makemore](https://www.youtube.com/watch?v=PaCmpygFfXo)
+
+---
+
+### 3. Building a Character-Level Language Model using MLP
+
+**Notebook:** `mlp-language-model.ipynb`
+
+Building a character-level language model using a Multilayer Perceptron (MLP) to predict the next character in a sequence based on a context of previous characters.
+
+This notebook builds upon the bigram language model by introducing learned character embeddings and a neural network architecture capable of utilizing a longer context.
+
+**Topics Covered:**
+- Dataset preparation and context window creation
+- Character encoding and vocabulary mapping
+- Character embeddings and embedding lookup tables
+- Building a Multilayer Perceptron (MLP)
+- Hidden layers and activation functions (`tanh`)
+- Forward propagation and backpropagation
+- Negative log-likelihood and cross-entropy loss
+- Mini-batch training and gradient descent
+- Learning rate tuning and hyperparameter optimization
+- Training, validation and test datasets
+- Understanding underfitting and overfitting
+- Visualizing learned character embeddings
+- Experimenting with embedding dimensions and hidden layer sizes
+- Generating names using the trained model
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/mlp-language-model.ipynb)
+
+**Dataset:**
+- `names.txt` - Shared dataset used for training and evaluating the character-level language models.
+
+**Learning Resources:**
+- [Andrej Karpathy - Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero)
+- [Makemore Part 2: MLP - Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part2_mlp.ipynb)
+- [Lecture 3 - Building Makemore Part 2: MLP](https://www.youtube.com/watch?v=TCH_1BHY58I)
+- [Bengio et al. (2003) - A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html)
 
 ---
 
@@ -75,7 +111,7 @@ Dataset containing names used for training and evaluating the character-level la
 - **Language:** Python
 - **Environment:** Google Colab / Jupyter Notebook
 - **Libraries:** NumPy, Matplotlib, PyTorch
-- **Concepts:** Machine Learning, Deep Learning, Neural Networks, Automatic Differentiation, Language Modelling
+- **Concepts:** Machine Learning, Deep Learning, Neural Networks, Automatic Differentiation, Language Modelling, Natural Language Processing
 
 ## Repository Structure
 
@@ -86,7 +122,11 @@ neural-networks-from-scretch/
 │
 ├── autograd-engine.ipynb
 │
-└── bigram-language-model.ipynb
+├── bigram-language-model.ipynb
+│
+├── mlp-language-model.ipynb
+│
+└── names.txt
 ```
 
 ## Getting Started
@@ -94,7 +134,7 @@ neural-networks-from-scretch/
 You can explore the notebooks directly on GitHub or run them using Google Colab.
 
 1. Browse the notebooks in this repository.
-2. Click the **Open in Colab** badge to launch a notebook.
+2. Click the **Open In Colab** badge to launch a notebook.
 3. Run the cells sequentially.
 4. Experiment with the code, modify implementations, and explore the concepts further.
 
