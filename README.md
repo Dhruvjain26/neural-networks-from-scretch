@@ -8,7 +8,7 @@ This repository contains practical implementations, experiments, and exploration
 
 This repository serves as my personal learning and revision space for AI/ML concepts.
 
-The notebooks cover different topics, starting from the fundamentals of neural networks and automatic differentiation to language modelling and more advanced deep learning concepts.
+The notebooks cover different topics, starting from the fundamentals of neural networks and automatic differentiation to language modelling, neural network optimization, and more advanced deep learning concepts.
 
 Most notebooks are developed using Google Colab and are inspired by learning resources, lectures, research, and hands-on experimentation.
 
@@ -28,6 +28,21 @@ Exploring the fundamentals of automatic differentiation and neural networks by b
 - Building neurons and multilayer perceptrons
 - Loss functions and gradient descent
 - Training a neural network on a small dataset
+
+**Results / Outcomes:**
+
+- Implemented a scalar-valued autograd engine capable of tracking operations and calculating gradients through computational graphs.
+- Built and trained a multilayer perceptron on a small dataset using manual backpropagation.
+- Trained the network for 50 iterations using gradient descent.
+- Reduced the training loss from approximately `0.002242` to `0.001612`.
+- Final predictions closely matched the expected outputs:
+
+| Input | Expected Output | Predicted Output |
+|---|---:|---:|
+| `[2, 3, -1]` | 1.0 | 0.9842 |
+| `[3, -1, 0.5]` | -1.0 | -0.9864 |
+| `[0.5, 1, 1]` | 1.0 | 0.9783 |
+| `[-2, -1, -0.5]` | -1.0 | -0.9734 |
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/autograd-engine.ipynb)
 
@@ -56,6 +71,34 @@ The notebook explores both a count-based approach and a neural-network-based app
 - Negative log-likelihood loss
 - Model training and gradient descent
 - Model evaluation and loss comparison
+- Model smoothing using additive (Laplace) smoothing
+- Regularization
+
+**Results / Outcomes:**
+
+- Processed a dataset containing 32,033 names.
+- Built a character transition frequency matrix to model the probability of one character following another.
+- Generated new names using the count-based bigram model.
+- Achieved an average negative log-likelihood of approximately `2.4541` using the count-based model.
+- Implemented a neural-network-based bigram model using a weight matrix and softmax probabilities.
+- Trained the neural model for 25 iterations, reducing the loss from approximately `3.8556` to `2.6318`.
+- Evaluated the model on individual names, including `dhruv`, using negative log-likelihood.
+- Explored how smoothing helps prevent infinite loss for character transitions that were not observed in the training data.
+
+**Sample Generated Names (Count-Based Model):**
+
+```text
+anugeenvi
+s
+mabian
+dan
+stan
+silaylelaremah
+li
+le
+epiachalen
+diza
+```
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/bigram-language-model.ipynb)
 
@@ -93,6 +136,48 @@ This notebook builds upon the bigram language model by introducing learned chara
 - Experimenting with embedding dimensions and hidden layer sizes
 - Generating names using the trained model
 
+**Results / Outcomes:**
+
+- Built a character-level MLP language model using a context window of 3 previous characters.
+- Learned 10-dimensional character embeddings.
+- Implemented a hidden layer with 100 neurons and a `tanh` activation function.
+- Created training, development and test datasets using an 80/10/10 split.
+- Trained the model using mini-batch gradient descent.
+- Experimented with different embedding dimensions, hidden layer sizes, training iterations and learning rates.
+- Achieved the following losses with the final recorded model:
+
+| Metric | Loss |
+|---|---:|
+| Training Loss | 2.1280 |
+| Validation Loss | 2.1678 |
+
+- Generated new names by repeatedly predicting the next character using the learned character embeddings and MLP.
+
+**Sample Generated Names:**
+
+```text
+carlah
+ambril
+khi
+mili
+taty
+skansh
+emmahnev
+den
+art
+kaeli
+nellara
+chaily
+kaleigh
+ham
+join
+quinn
+sulin
+alianni
+wazelonderryn
+kai
+```
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/mlp-language-model.ipynb)
 
 **Dataset:**
@@ -103,6 +188,64 @@ This notebook builds upon the bigram language model by introducing learned chara
 - [Makemore Part 2: MLP - Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part2_mlp.ipynb)
 - [Lecture 3 - Building Makemore Part 2: MLP](https://www.youtube.com/watch?v=TCH_1BHY58I)
 - [Bengio et al. (2003) - A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html)
+
+---
+
+### 4. Understanding Activations, Gradients and Batch Normalization
+
+**Notebook:** `batch-normalization.ipynb`
+
+Exploring the internal workings of multilayer perceptrons by analyzing activation distributions, gradient flow, and the challenges involved in training neural networks.
+
+This notebook builds upon the MLP language model by investigating how weight initialization affects activations and gradients, why neurons can become saturated, and how Batch Normalization helps stabilize training.
+
+**Topics Covered:**
+- Understanding activation statistics and distributions
+- Weight initialization and Kaiming initialization
+- Tanh activation saturation
+- Forward pass activation analysis
+- Backward pass gradient analysis
+- Understanding vanishing and exploding gradients
+- Visualizing activations and gradients
+- Batch Normalization and its implementation
+- Running mean and standard deviation
+- Learnable scale and shift parameters
+- Training and inference behavior of Batch Normalization
+- Implementing neural network layers using PyTorch
+- Monitoring parameter updates and training stability
+
+**Results / Outcomes:**
+
+- Trained an MLP language model on a dataset of 32,033 names.
+- Investigated how poor weight initialization leads to saturated activations and unstable training.
+- Improved initialization using Kaiming initialization with an appropriate gain for `tanh`.
+- Analyzed activation and gradient distributions through histograms.
+- Implemented Batch Normalization and examined its effect on activation distributions and training.
+- Compared model performance across different initialization and normalization strategies.
+
+**Recorded Model Results:**
+
+| Model Configuration | Training Loss | Validation Loss |
+|---|---:|---:|
+| Original MLP | 2.1271 | 2.1599 |
+| After fixing softmax initialization | 2.0696 | 2.1311 |
+| After fixing tanh saturation | 2.0998 | 2.1352 |
+| MLP with Kaiming initialization | 2.0377 | 2.1070 |
+| MLP with Batch Normalization | 2.0515 | 2.0983 |
+| MLP using custom modules (without BatchNorm) | 1.9641 | 2.0868 |
+| MLP using custom modules (with BatchNorm) | 2.0069 | 2.0791 |
+
+The experiments demonstrate how initialization and normalization influence activation distributions, gradient flow and model performance.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dhruvjain26/neural-networks-from-scretch/blob/main/batch-normalization.ipynb)
+
+**Dataset:**
+- `names.txt` - Shared dataset used for training and evaluating the character-level language models.
+
+**Learning Resources:**
+- [Andrej Karpathy - Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero)
+- [Makemore Part 3: Activations & Gradients, BatchNorm - Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part3_bn.ipynb)
+- [Lecture 4 - Building Makemore Part 3](https://www.youtube.com/watch?v=P6sfmUTpUmc)
 
 ---
 
@@ -126,6 +269,8 @@ neural-networks-from-scretch/
 │
 ├── mlp-language-model.ipynb
 │
+├── batch-normalization.ipynb
+│
 └── names.txt
 ```
 
@@ -135,10 +280,11 @@ You can explore the notebooks directly on GitHub or run them using Google Colab.
 
 1. Browse the notebooks in this repository.
 2. Click the **Open In Colab** badge to launch a notebook.
-3. Run the cells sequentially.
-4. Experiment with the code, modify implementations, and explore the concepts further.
+3. Make sure the required `names.txt` dataset is available in the Colab working directory for the Makemore notebooks.
+4. Run the cells sequentially.
+5. Experiment with the code, modify implementations, and explore the concepts further.
 
-Most notebooks are self-contained and do not require a local development environment.
+Most notebooks are self-contained apart from their required datasets and dependencies.
 
 ## Goals
 
